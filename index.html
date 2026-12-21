@@ -12,6 +12,8 @@
     <link rel="icon" href="./assets/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
     <link rel="apple-touch-icon" href="./assets/favicon.png" />
+    <link rel="stylesheet" href="./assets/turntables/turntables.css" />
+    <script defer src="./assets/turntables/turntables.js"></script>
   </head>
   <body>
     <header class="topbar">
@@ -19,6 +21,7 @@
         <a href="#motivation">Motivation</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
+        <a href="#assets">3D Assets</a>
         <a href="#gallery">Gallery</a>
         <a href="#future">Limitations &amp; Future</a>
         <a href="#citation">Citation</a>
@@ -32,6 +35,7 @@
       <a class="is-active" href="#motivation" data-section-link="motivation">Motivation</a>
       <a href="#method" data-section-link="method">Method</a>
       <a href="#results" data-section-link="results">Results</a>
+      <a href="#assets" data-section-link="assets">3D Assets</a>
       <a href="#gallery" data-section-link="gallery">Gallery</a>
       <a href="#future" data-section-link="future">Limitations &amp; Future</a>
       <a href="#citation" data-section-link="citation">Citation</a>
@@ -240,6 +244,29 @@
           </div>
         </div>
       </section>
+
+      <section class="section latte-rotors" id="assets" data-section="assets" aria-labelledby="rotor-title">
+        <h2 class="section-title" id="rotor-title">3D Asset Gallery</h2>
+        <p class="rotor-lead">Explore 60 of the 600 Gaussian assets reconstructed for LATTE. Drag any object to change the view.</p>
+        <div class="rotor-bar">
+          <div class="rotor-filters" role="group" aria-label="Asset collection"></div>
+          <button type="button" class="rotor-play" aria-label="Pause rotation">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/><path class="play" d="M4 2v12l10-6z"/>
+            </svg>
+            <span>Pause</span>
+          </button>
+        </div>
+        <div class="rotor-grid" aria-label="Rotating Gaussian assets"></div>
+        <div class="rotor-foot">
+          <span class="rotor-position" aria-live="polite"></span>
+          <label for="rotor-scrub">View angle</label>
+          <input id="rotor-scrub" type="range" min="0" max="99" value="0" aria-label="Rotate the collection">
+          <output for="rotor-scrub">0°</output>
+        </div>
+        <noscript><img src="./assets/turntables/featured.png" alt="Twelve examples from the LATTE asset collection"></noscript>
+      </section>
+
 
       <section class="section stage-gallery" id="gallery" data-section="gallery">
         <h2 class="section-title">Gallery</h2>
@@ -537,7 +564,7 @@
 
             videos.forEach((video) => {
               if (slideIndex === current) {
-                if (maxDuration) {
+                if (maxDuration && Number.isFinite(video.duration) && video.duration > 0) {
                   video.playbackRate = Math.max(0.25, Math.min(2, video.duration / maxDuration));
                 }
                 if (resetActive) {

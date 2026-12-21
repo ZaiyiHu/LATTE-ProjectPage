@@ -1,0 +1,64 @@
+@media(min-width:1000px) and (max-width:1510px) {
+ .side-nav {left:16px; width:121px}
+ .side-nav .side-logo {max-width:122px}
+}
+.latte-rotors {
+  --stage-bg: #fff;
+  --blue: #244c9a;
+  color: #162237;
+  scroll-margin-top: 0;
+}
+.latte-rotors .section-title {margin-bottom: 14px}
+.rotor-lead {margin: 0 auto 28px; text-align: center; color: #5f6876; font-size: 1.03rem}
+.rotor-bar,.rotor-filters,.rotor-foot,.rotor-play,.rotor-caption {display: flex; align-items: center}
+.rotor-bar,.rotor-caption {justify-content: space-between}
+.rotor-bar {gap: 12px; margin-bottom: 18px}
+.rotor-filters {gap: 5px; flex-wrap: wrap}
+.latte-rotors button,.rotor-caption a {
+  font: 620 .89rem/1.2 system-ui,sans-serif;
+  cursor: pointer;
+  border: 1px solid transparent;
+  color: #455267;
+  background: none;
+  padding: 10px 14px;
+  border-radius: 100px;
+  transition: background-color .15s ease;
+}
+.latte-rotors button:hover,.rotor-caption a:hover {background: #edf3fc;color: var(--blue)}
+.rotor-filters button[aria-pressed=true] {background: #193f88; color: white}
+.latte-rotors .rotor-play {flex: none; gap: 8px; color: var(--blue); border-color: #cdd9ed; min-width: 106px; justify-content: center}
+.rotor-play .play,.rotor-play.still .pause {display: none}
+.rotor-play.still .play {display: inline}
+.rotor-grid {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px}
+.rotor-item {margin: 0; overflow: hidden; border-radius: 14px; background: #f4f8fb; border: 1px solid #e5ebf2}
+.rotor-stage {position: relative; aspect-ratio: 300 / 232; touch-action: pan-y; cursor: grab; user-select: none}
+.rotor-stage:active {cursor: grabbing}
+.rotor-stage img,.rotor-stage canvas {display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none}
+.rotor-caption {gap: 5px; color: #243750; font: 620 .92rem/1.3 system-ui,sans-serif; padding: 0 12px 9px 15px; margin: 0}
+.rotor-caption a {display: inline-flex; align-items: center; gap: 3px; color: #48658c; padding: 6px 4px; font-size: .73rem; text-decoration: none}
+.rotor-caption a:hover {background: #dce9fa}
+.rotor-foot {gap: 14px; color: #5c6879; font-size: .87rem; margin: 18px 0 0}
+.rotor-foot input {min-width: 0; flex: 1; accent-color: var(--blue); cursor: pointer; margin: 0}
+.rotor-position {margin-right: auto; min-width: 28%; color: #425774; font-weight: 600}
+.rotor-foot output {font: 550 .87rem/1.35 ui-monospace,monospace; min-width: 4ch; text-align: right}
+.latte-rotors :focus-visible {outline: 3px solid #127ac0; outline-offset: 2px}
+@media(max-width:1180px) {
+ .rotor-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rotor-filters button {padding: 9px 11px}
+}
+@media(max-width:740px) {
+ .stage-future {grid-template-columns:minmax(0,1fr)}
+ .stage-future > * {min-width:0}
+ .rotor-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap: 9px}
+ .rotor-bar {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .rotor-filters {display:contents}
+ .rotor-lead {font-size: .95rem; margin-bottom:18px}
+ .latte-rotors button {font-size:.8rem; padding:9px 3px}
+ .latte-rotors .rotor-play {min-width:0}
+ .rotor-caption {font-size:.79rem;padding:0 6px 6px 9px}
+ .rotor-foot label {display:none}
+ .rotor-foot {gap:9px; font-size:.77rem}
+ .rotor-position {min-width:auto}
+ .rotor-caption a {font-size: .66rem}
+}
+@media(prefers-reduced-motion:reduce){.latte-rotors button,.rotor-caption a{transition:none}}
